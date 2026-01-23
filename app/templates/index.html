@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KinderCare Media Sync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>KinderCare Media Sync</h1>
+            <p class="subtitle">Download your child's photos and videos</p>
+        </header>
+
+        <main>
+            <!-- Step 1: Session Cookie -->
+            <section class="form-section" id="cookie-section">
+                <h2>Step 1: Session Cookie</h2>
+                <p class="help-text">
+                    Paste your <code>_himama_session</code> cookie value from your browser.
+                    <a href="#" onclick="toggleHelp('cookie-help'); return false;">How to get this?</a>
+                </p>
+                <div id="cookie-help" class="help-box hidden">
+                    <h4>How to get your session cookie:</h4>
+                    <ol>
+                        <li>Log in to <a href="https://classroom.kindercare.com" target="_blank">classroom.kindercare.com</a></li>
+                        <li>Open your browser's Developer Tools (F12 or right-click &gt; Inspect)</li>
+                        <li>Go to the <strong>Application</strong> tab (Chrome) or <strong>Storage</strong> tab (Firefox)</li>
+                        <li>Click on <strong>Cookies</strong> &gt; <strong>classroom.kindercare.com</strong></li>
+                        <li>Find <code>_himama_session</code> and copy its <strong>Value</strong></li>
+                    </ol>
+                </div>
+                <textarea id="cookie-input" placeholder="Paste your _himama_session cookie value here..." rows="3"></textarea>
+            </section>
+
+            <!-- Step 2: Child ID -->
+            <section class="form-section" id="childid-section">
+                <h2>Step 2: Child ID</h2>
+                <p class="help-text">
+                    Enter your child's ID from your KinderCare account URL.
+                    <a href="#" onclick="toggleHelp('childid-help'); return false;">How to find this?</a>
+                </p>
+                <div id="childid-help" class="help-box hidden">
+                    <h4>How to find your Child ID:</h4>
+                    <ol>
+                        <li>Log in to <a href="https://classroom.kindercare.com" target="_blank">classroom.kindercare.com</a></li>
+                        <li>Click on your child's name/photo</li>
+                        <li>Look at the URL - it will be: <code>classroom.kindercare.com/accounts/<strong>XXXXXX</strong></code></li>
+                        <li>The number after <code>/accounts/</code> is your Child ID</li>
+                    </ol>
+                </div>
+                <input type="text" id="child-id-input" placeholder="e.g., 887577">
+            </section>
+
+            <!-- Step 3: Options -->
+            <section class="form-section" id="options-section">
+                <h2>Step 3: Options</h2>
+
+                <div class="form-group">
+                    <label for="max-items">Download limit:</label>
+                    <select id="max-items">
+                        <option value="50">Last 50 items</option>
+                        <option value="100" selected>Last 100 items</option>
+                        <option value="250">Last 250 items</option>
+                        <option value="500">Last 500 items</option>
+                        <option value="0">All items (may take a long time)</option>
+                    </select>
+                </div>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="add-caption">
+                    Add captions to images (metadata visible on photo)
+                </label>
+            </section>
+
+            <!-- Validation Status -->
+            <div id="validation-status" class="status-message hidden"></div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <button id="validate-btn" class="btn btn-secondary">Validate Credentials</button>
+                <button id="start-btn" class="btn btn-primary" disabled>Start Download</button>
+            </div>
+
+            <!-- Progress Section (hidden initially) -->
+            <section id="progress-section" class="form-section hidden">
+                <h2>Download Progress</h2>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span class="progress-percent">0%</span>
+                        <span class="progress-details">Preparing...</span>
+                    </div>
+                </div>
+                <p id="progress-message" class="progress-message"></p>
+                <button id="cancel-btn" class="btn btn-danger">Cancel</button>
+            </section>
+
+            <!-- Complete Section (hidden initially) -->
+            <section id="complete-section" class="form-section hidden">
+                <h2>Download Complete!</h2>
+                <p id="complete-message"></p>
+                <div class="button-group">
+                    <a id="download-link" href="#" class="btn btn-success">Download ZIP</a>
+                    <button id="new-download-btn" class="btn btn-secondary">Start New Download</button>
+                </div>
+            </section>
+
+            <!-- Error Section (hidden initially) -->
+            <section id="error-section" class="form-section hidden">
+                <h2>Error</h2>
+                <p id="error-message" class="error-text"></p>
+                <button id="retry-btn" class="btn btn-secondary">Try Again</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>Runs locally - your data stays on your computer</p>
+            <p class="version">Based on <a href="https://github.com/nagneel/kindercare" target="_blank">kcsync</a></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
