@@ -1,43 +1,62 @@
 
----Tweaks made to original from https://github.com/tkuppens/kindercare
+# KinderCare Media Sync
 
-kindercare_sync
-===============
+Download photos and videos with metadata from the KinderCare website (Himama platform) for archiving.
 
-Download pictures and videos with metadata for archiving from the Kindercare website (Himama platform)
+Based on https://github.com/tkuppens/kindercare
 
-Description
------------
+## Features
 
-Sync utility for kindercre media. Local id db (file: id.db) makes sure that you only download the media files you did not download already. 
+- Browser-based UI with real-time progress tracking
+- Downloads photos (JPEG) and videos (MP4) with embedded metadata
+- Optional image captioning (adds title/description to photos)
+- Configurable download limits (50 / 100 / 250 / 500 / all)
+- Packages everything into a ZIP file for easy download
+- Runs locally — your data stays on your computer
 
-child id
+## Requirements
 
-You need to provide your child's id in the script. See Manage Children page: https://classroom.kindercare.com/accounts . The ID is in the url : https://classroom.kindercare.com/accounts/xxxxxx 
+- Python 3.8+
+- `ffmpeg` (optional, for video conversion)
 
+## Setup
 
-cookie
+```bash
+pip install -r requirements.txt
+```
 
-Cookiefile has to be called cookies.txt and has to be in the same dir as the kcsync script.
-Must contain the Netscape-style cookie.  _himama_session (has a long expiration date, so you only need to provide it ones. By the time it expires your little one will be in college)
+## Usage
 
+```bash
+python run.py
+```
 
-Use
----
+This starts the web server at [http://localhost:5001](http://localhost:5001) and opens your browser automatically.
 
-kcsync -ci 
+### Steps in the UI
 
-	-i : ignore db - id of downloaded media is not added to the local db
-	-c : metadata activity information is added as  caption below the picture.
-	-k : child id value for the child's profile xxxxxx
+1. **Session Cookie** — Log in to [classroom.kindercare.com](https://classroom.kindercare.com), open DevTools (F12), go to Application > Cookies, and copy the `_himama_session` value.
+2. **Child ID** — From your KinderCare account URL: `classroom.kindercare.com/accounts/XXXXXX` — the number after `/accounts/` is the Child ID.
+3. **Options** — Choose a download limit and whether to add captions to images.
+4. **Validate & Download** — Click Validate, then Start Download. A ZIP file will be ready when complete.
 
+## Configuration
 
-Dependencies
-------------
+Environment variables:
 
-	- jq
-	- exiftool
-	- ImageMagick (convert)
-	- ffmpeg
-	- wget
- 
+| Variable     | Default | Description               |
+|--------------|---------|---------------------------|
+| `PORT`       | 5001    | Server port               |
+| `DEBUG`      | false   | Enable Flask debug mode   |
+| `SECRET_KEY` | random  | Flask session secret key  |
+
+## Dependencies
+
+**Python packages** (`requirements.txt`):
+- `Flask` — Web framework
+- `requests` — HTTP client
+- `Pillow` — Image processing
+- `piexif` — EXIF metadata
+
+**System** (optional):
+- `ffmpeg` — Video format conversion (MOV → MP4)

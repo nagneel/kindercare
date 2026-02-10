@@ -2,17 +2,13 @@
 
 ## Project Overview
 
-KinderCare Sync is a Python/Flask web application and CLI toolset for downloading photos and videos from the KinderCare/Himama classroom platform. It provides both a browser-based UI with real-time progress tracking and legacy command-line scripts.
-
-Based on: https://github.com/tkuppens/kindercare
+KinderCare Sync is a Python/Flask web application for downloading photos and videos from the KinderCare/Himama classroom platform. It provides a browser-based UI with real-time progress tracking via Server-Sent Events.
 
 ## Repository Structure
 
 ```
 kindercare/
 ├── run.py                     # Flask app entry point (starts web server on port 5001)
-├── kcsync.py                  # Legacy Python CLI script (standalone)
-├── kcsync                     # Bash CLI wrapper script
 ├── requirements.txt           # Python dependencies
 ├── README.md                  # User-facing documentation
 ├── .gitignore
@@ -59,17 +55,12 @@ routes/ (HTTP handlers) → services/ (business logic)
 | GET    | `/download/:session_id`     | Download completed ZIP           |
 | GET    | `/api/check-ffmpeg`         | Check ffmpeg availability        |
 
-## Quick Start
+## Running the App
 
 ```bash
-# Install Python dependencies
 pip install -r requirements.txt
-
-# Run the Flask web app (opens browser to http://127.0.0.1:5001)
 python run.py
-
-# Or use the CLI script directly
-python kcsync.py --cookie "YOUR_COOKIE" --kid CHILD_ID
+# Opens browser to http://127.0.0.1:5001
 ```
 
 ## Dependencies
@@ -80,9 +71,8 @@ python kcsync.py --cookie "YOUR_COOKIE" --kid CHILD_ID
 - `Pillow` — Image processing (resize, caption overlay)
 - `piexif` — EXIF metadata embedding
 
-**System-level (optional but recommended):**
+**System-level (optional):**
 - `ffmpeg` — Video conversion (MOV → MP4)
-- `exiftool`, `jq`, `ImageMagick` — Used by the bash CLI script only
 
 ## Key Conventions
 
@@ -107,16 +97,14 @@ python kcsync.py --cookie "YOUR_COOKIE" --kid CHILD_ID
 
 - **No test suite exists.** There are no pytest configs, test directories, or test files.
 - **No linter/formatter configured.** No black, flake8, pylint, or pre-commit hooks.
-- **No CI/CD pipeline.** No GitHub Actions, GitLab CI, or similar.
+- **No CI/CD pipeline.** No GitHub Actions or similar.
 - **No Docker setup.** The app runs directly via `python run.py`.
-- **Not a monorepo.** Single package with one `requirements.txt`.
 
 ## Important Details
 
 - The web app stores jobs in memory — restarting the server loses all active sessions.
 - Downloads go to `app/downloads/<session_id>/` and are served as ZIP files.
 - The `downloads/` directory is gitignored.
-- The CLI scripts (`kcsync`, `kcsync.py`) are a separate, older implementation and do not share code with the Flask app.
 - The Flask server runs in threaded mode to support concurrent SSE connections.
 - Default port is 5001 (override with `PORT` env var).
 
